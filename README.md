@@ -35,3 +35,20 @@ uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
 После запуска `03_pipeline.ipynb` в корне проекта появится `model.pkl`. С готовым файлом ячейку «Получаем прогноз из файла» можно выполнить отдельно в новом ядре.
+
+## Docker Batch
+
+Сервис `train` запускает `train.py`. Скрипт читает CSV из S3, обучает Pipeline на том же разбиении, что в ноутбуке, печатает метрики test и сохраняет `model.pkl` в именованный том `model-data`, подключённый в `/artifacts`.
+
+Запустите Docker Desktop и передайте ключи `AWS_ACCESS_KEY_ID` и `AWS_SECRET_ACCESS_KEY` из текущего окружения. Для остальных параметров S3 действуют значения из таблицы выше. Затем из корня проекта выполните команды ниже.
+
+```bash
+docker compose up --build --exit-code-from train train
+docker compose ps --all train
+```
+
+Контейнер `train` должен завершиться с кодом 0. Файл модели в томе можно проверить отдельной командой.
+
+```bash
+docker compose run --rm --no-deps --entrypoint ls train -lh /artifacts/model.pkl
+```
