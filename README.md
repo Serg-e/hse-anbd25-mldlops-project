@@ -4,6 +4,7 @@
 
 - `01_s3_load.ipynb` читает CSV напрямую из Yandex Object Storage с помощью `boto3` и показывает размер и схему таблицы.
 - `02_training.ipynb` загружает те же данные, обучает модель регрессии и оценивает её на отложенных объявлениях.
+- `03_pipeline.ipynb` обучает единый Pipeline, сохраняет его в `model.pkl` и проверяет прогноз после загрузки.
 
 ## Локальный запуск
 
@@ -30,4 +31,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 ```bash
 .venv/bin/jupyter-execute 01_s3_load.ipynb
 .venv/bin/jupyter-execute 02_training.ipynb
+.venv/bin/jupyter-execute 03_pipeline.ipynb
 ```
+
+После запуска `03_pipeline.ipynb` в корне проекта появится `model.pkl`. С готовым файлом ячейку «Получаем прогноз из файла» можно выполнить отдельно в новом ядре.
