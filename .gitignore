@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local S3 credentials
+.env.*
+!.env.example
+secretkeys.py
+
+# Local data and generated model
+/data/
+/model.pkl
+
+# macOS
+.DS_Store
