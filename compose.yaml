@@ -1,0 +1,20 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    environment:
+      - AWS_ACCESS_KEY_ID
+      - AWS_SECRET_ACCESS_KEY
+      - AWS_SESSION_TOKEN
+      - S3_BUCKET
+      - S3_KEY
+      - S3_ENDPOINT_URL
+      - S3_REGION
+      - AWS_EC2_METADATA_DISABLED=true
+      - MODEL_PATH=/artifacts/model.pkl
+    volumes:
+      - model-data:/artifacts
+
+volumes:
+  model-data:
