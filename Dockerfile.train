@@ -1,7 +1,7 @@
 FROM python:3.11.16-slim
 
 WORKDIR /app
-COPY requirements-train.txt ./
+COPY requirements-train.txt requirements-model.txt ./
 RUN pip install --no-cache-dir -r requirements-train.txt
 COPY train.py ./
 

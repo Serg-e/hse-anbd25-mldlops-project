@@ -52,3 +52,42 @@ docker compose ps --all train
 ```bash
 docker compose run --rm --no-deps --entrypoint ls train -lh /artifacts/model.pkl
 ```
+
+## Docker API
+
+Передайте ключи S3 через окружение, как описано выше, и запустите оба сервиса.
+
+```bash
+docker compose up --build
+```
+
+Сначала `train` обучает Pipeline и записывает `/artifacts/model.pkl`. После успешного завершения обучения `api` монтирует тот же том в режиме чтения и при старте загружает модель. API доступен на `http://127.0.0.1:8000`, интерактивная документация — на `/docs`.
+
+Пример запроса из второго терминала.
+
+```bash
+curl -fsS http://127.0.0.1:8000/predict \
+  -H 'Content-Type: application/json' \
+  --data-binary @- <<'JSON'
+{
+  "latitude": 51.4991,
+  "longitude": -0.1935,
+  "accommodates": 2,
+  "bathrooms": 1.0,
+  "bedrooms": null,
+  "beds": 1,
+  "minimum_nights": 2,
+  "neighbourhood_cleansed": "Kensington and Chelsea",
+  "property_type": "Entire rental unit",
+  "room_type": "Entire home/apt"
+}
+JSON
+```
+
+Пример ответа для проверенной модели.
+
+```json
+{"prediction":190.6332103419764}
+```
+
+Для остановки сервисов используйте `docker compose down`. Том с моделью сохранится.
