@@ -1,6 +1,9 @@
 # hse-anbd25-mldlops-project
 
-Курсовой проект ML/DL Ops на данных Inside Airbnb. Ноутбук `01_s3_load.ipynb` читает CSV напрямую из Yandex Object Storage с помощью `boto3` и показывает размер и схему таблицы.
+Курсовой проект ML/DL Ops на данных Inside Airbnb. Задача — оценка цены объявления по характеристикам жилья.
+
+- `01_s3_load.ipynb` читает CSV напрямую из Yandex Object Storage с помощью `boto3` и показывает размер и схему таблицы.
+- `02_training.ipynb` загружает те же данные, обучает модель регрессии и оценивает её на отложенных объявлениях.
 
 ## Локальный запуск
 
@@ -20,8 +23,11 @@ uv pip install --python .venv/bin/python -r requirements.txt
 | `S3_ENDPOINT_URL` | `https://storage.yandexcloud.net` |
 | `S3_REGION` | `ru-central1` |
 
-Откройте `01_s3_load.ipynb` и выполните все ячейки с ядром из `.venv`. Из терминала с теми же переменными окружения можно выполнить ноутбук командой ниже.
+Прогон обучения проверен на Python 3.11.16. Версии библиотек зафиксированы в requirements.txt, разбиение задано через random_state=42. ETag в выводе ноутбука помогает сверить версию входного CSV.
+
+Откройте нужный ноутбук и выполните все ячейки с ядром из `.venv`. Следующие команды запускают ноутбуки из терминала с теми же переменными окружения.
 
 ```bash
 .venv/bin/jupyter-execute 01_s3_load.ipynb
+.venv/bin/jupyter-execute 02_training.ipynb
 ```
