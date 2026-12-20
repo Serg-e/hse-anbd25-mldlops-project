@@ -233,3 +233,6 @@ secretkeys.py
 
 # macOS
 .DS_Store
+
+# Local MLflow runs
+/.mlflow/
