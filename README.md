@@ -115,3 +115,9 @@ uv pip install --python .venv/bin/python -r requirements-mlflow.txt
 uv pip install --python .venv/bin/python -r requirements-test.txt
 .venv/bin/pytest
 ```
+
+## ДЗ2. GitHub Actions
+
+Workflow `Tests` запускает `pytest` на Python 3.11 при каждом push и при обновлении Pull Request. Он устанавливает зависимости из `requirements-test.txt` и использует те же тесты, что и при локальном запуске.
+
+[Последние прогоны Tests](https://github.com/Serg-e/hse-anbd25-mldlops-project/actions/workflows/tests.yml)
