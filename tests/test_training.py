@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 from botocore.response import StreamingBody
 
-from train import GROUP, NUMERIC_FEATURES, TARGET, prepare_dataset, read_listings
+from train import GROUP, NUMERIC_FEATURES, TARGET, prepare_dataset, read_listings, split_listings
 
 
 def test_read_and_prepare_s3_csv(listings, monkeypatch):
@@ -37,6 +37,28 @@ def test_read_and_prepare_s3_csv(listings, monkeypatch):
     assert stream.closed
     assert prepared[GROUP].tolist() == ["001", "002"]
     assert prepared[TARGET].tolist() == [50.0, 60.0]
+
+
+def test_listing_snapshots_stay_in_one_split(listings):
+    snapshots = pd.concat(
+        [listings.assign(snapshot_date=date) for date in ("2026-03-21", "2026-06-19")],
+        ignore_index=True,
+    )
+
+    train, test = split_listings(snapshots)
+    validation = snapshots.drop(index=train.index.union(test.index))
+
+    train_ids = set(train[GROUP])
+    validation_ids = set(validation[GROUP])
+    test_ids = set(test[GROUP])
+    assert train_ids.isdisjoint(validation_ids)
+    assert train_ids.isdisjoint(test_ids)
+    assert validation_ids.isdisjoint(test_ids)
+    assert train_ids | validation_ids | test_ids == set(listings[GROUP])
+
+    for split in (train, validation, test):
+        assert not split.empty
+        assert split.groupby(GROUP)["snapshot_date"].nunique().eq(2).all()
 
 
 def test_pipeline_fills_missing_values_and_predicts_each_row(
