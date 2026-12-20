@@ -104,3 +104,14 @@ uv pip install --python .venv/bin/python -r requirements-mlflow.txt
 ```
 
 В последней таблице сравниваются два запуска из текущего выполнения ноутбука.
+
+## ДЗ2. Тесты
+
+В `tests/` четыре проверки на небольших искусственных данных. Клиент S3 подменяется в тесте чтения, а FastAPI запускается через `TestClient` и загружает модель из временного файла.
+
+Из корня репозитория выполните команды ниже.
+
+```bash
+uv pip install --python .venv/bin/python -r requirements-test.txt
+.venv/bin/pytest
+```
